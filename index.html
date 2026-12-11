@@ -1,70 +1,258 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TrafficCounter | Alat Hitung Kendaraan</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traffic Counter</title>
+<meta name="description" content="Aplikasi Android gratis untuk survei lalu lintas: hitung motor, bus, truk, sepeda listrik, dan mobil per arah, simpan otomatis ke Excel. Tanpa internet.">
+<meta name="theme-color" content="#070b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="orb o5"></i></div>
 
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="brand">AZIS.<span>SAPUTRA</span></a>
-            <div class="nav-menu">
-                <a href="https://github.com/azisptr"><img src="github logo.png" alt="" style="width: 70px;"></a>
-            </div>
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-bar glass">
+      <a class="brand" href="#atas" aria-label="Traffic Counter, ke atas">
+        <span class="brand-mark" data-icon="mobil"></span>
+        Traffic Counter
+      </a>
+      <nav class="nav-links" aria-label="Menu utama">
+        <a href="#manfaat">Manfaat</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-pakai">Cara pakai</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+        <a class="btn btn-cta btn-sm" data-apk href="downloads/TrafficCounter.apk" download><svg data-ui="download"></svg>Download</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="atas">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="chip"><i></i>Aplikasi Android &middot; Gratis &middot; Tanpa internet</span>
+      <h1>Hitung kendaraan di persimpangan, <em>semudah satu sentuhan.</em></h1>
+      <p class="lead">Traffic Counter menghitung motor, bus, truk, sepeda listrik, dan mobil per arah belok. Salah tap bisa dibatalkan, hasil langsung jadi file Excel.</p>
+      <div class="hero-cta">
+        <a class="btn btn-cta btn-lg" data-apk href="downloads/TrafficCounter.apk" download>
+          <svg data-ui="download"></svg>
+          <span class="stack"><b>Download APK</b><small data-apk-meta>Versi 1.0 &middot; Android 8.0+</small></span>
+        </a>
+        <a class="btn btn-lg" href="#cara-pakai">Lihat cara kerja</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg data-ui="check"></svg>Tanpa akun</span>
+        <span><svg data-ui="check"></svg>Data tersimpan otomatis</span>
+        <span><svg data-ui="check"></svg>Ekspor .xlsx</span>
+      </div>
+      <div class="vehicle-row" id="vehicleChips" aria-label="Jenis kendaraan yang dihitung"></div>
+    </div>
+
+    <div class="stage reveal" style="animation-delay:.12s">
+      <span class="hint" aria-hidden="true">Coba tap kotaknya</span>
+      <div class="phone" role="group" aria-label="Demo aplikasi Traffic Counter, bisa disentuh">
+        <div class="screen">
+          <i class="notch"></i>
+          <div class="a-head">
+            <div class="l"><small>TRAFFIC COUNTER</small><div class="a-time" id="aTime">00:00:00</div><div class="a-date" id="aDate">&nbsp;</div></div>
+            <div class="a-total"><small>TOTAL KENDARAAN</small><b id="aGrand">0</b></div>
+          </div>
+          <div class="a-cols"><span></span><span>BELOK KIRI</span><span>LURUS</span><span>BELOK KANAN</span></div>
+          <div class="a-rows" id="aRows"></div>
+          <div class="a-bar">
+            <button type="button" id="aUndo"><svg data-ui="undo"></svg>Undo</button>
+            <button type="button" class="rs" id="aReset"><svg data-ui="reset"></svg>Reset</button>
+            <button type="button" class="sv" id="aSave"><svg data-ui="download"></svg>Simpan Excel</button>
+          </div>
+          <div class="toast" id="aToast" role="status" aria-live="polite"></div>
         </div>
-    </nav>
+      </div>
+      <span class="float glass f1"><svg data-ui="check"></svg>Total otomatis</span>
+      <span class="float glass f2"><svg data-ui="sheet"></svg>Jadi file Excel</span>
+    </div>
+  </div>
+</section>
 
-    <header class="hero">
-        <div class="hero-content">
-            <p class="pre-title">The Future of Traffic Monitoring</p>
-            <h1>Kelola Data Kendaraan <br> dalam Satu Genggaman.</h1>
-            <p class="subtitle">Aplikasi mobile presisi tinggi untuk penghitungan transportasi arus lalu lintas. Cepat, akurat, dan laporan instan.</p>
-            <div class="hero-btns">
-                <a href="Traffic Counter.apk" class="btn-main" download>Unduh Sekarang</a>
-            </div>
-        </div>
-    </header>
+<section id="masalah">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Masalah di lapangan</span>
+      <h2>Survei lalu lintas manual itu melelahkan dan mudah salah.</h2>
+    </div>
+    <div class="grid g2">
+      <div class="problem glass"><svg data-ui="warn"></svg><p>Tally di kertas mudah salah hitung dan lama direkap.</p></div>
+      <div class="problem glass"><svg data-ui="warn"></svg><p>Hand counter fisik hanya menghitung satu jenis dan tidak membedakan arah belok.</p></div>
+      <div class="problem glass"><svg data-ui="warn"></svg><p>Data kertas harus diketik ulang ke komputer, rawan salah ketik.</p></div>
+      <div class="problem glass"><svg data-ui="warn"></svg><p>Sinyal sering tidak ada, aplikasi yang butuh internet tidak bisa dipakai.</p></div>
+      <div class="problem glass"><svg data-ui="warn"></svg><p>Salah tap saat arus ramai tidak bisa dikoreksi.</p></div>
+    </div>
+  </div>
+</section>
 
-    <section id="guide" class="guide-section">
-        <div class="section-header">
-            <h2>Panduan Penggunaan</h2>
-            <div class="divider"></div>
-        </div>
-        
-        <div class="guide-grid">
-            <div class="guide-card">
-                <span class="number">01</span>
-                <h3>Instalasi</h3>
-                <p>Unduh file APK melalui tombol di atas, lalu buka file untuk memulai instalasi pada perangkat Android Anda.</p>
-            </div>
-            <div class="guide-card">
-                <span class="number">02</span>
-                <h3>Perhitungan</h3>
-                <p>Gunakan antarmuka intuitif aplikasi untuk mulai menghitung. Data diproses secara real-time.</p>
-            </div>
-            <div class="guide-card">
-                <span class="number">03</span>
-                <h3>Hasil Data</h3>
-                <p>Laporan eksklusif Anda tersimpan rapi dalam format CSV yang dapat dibuka di Excel atau Google Sheets.</p>
-            </div>
-        </div>
+<section id="manfaat">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Manfaat</span>
+      <h2>Satu aplikasi, data rapi dari lapangan sampai Excel.</h2>
+    </div>
+    <div class="grid g4" id="benefits"></div>
+  </div>
+</section>
 
-        <div class="main-card">
-            <h3 class="card-title">Lokasi Penyimpanan Hasil</h3>
-            
-            <div class="storage-box">
-                <span class="path-text">Internal Storage > Emulated > 0 > Download</span>
-            </div>
-        </div>
-    </section>
+<section id="fitur">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Fitur</span>
+      <h2>15 tombol hitung: 5 jenis kendaraan, 3 arah gerak.</h2>
+      <p>Setiap jenis punya warna sendiri supaya cepat dikenali sambil menatap jalan. Arah gerak: belok kiri, lurus, belok kanan.</p>
+    </div>
+    <div class="vlegend" id="vlegend"></div>
+    <div class="grid g3" id="features"></div>
+  </div>
+</section>
 
-    <footer class="exclusive-footer">
-        <p style="text-align: center;">Didesain dengan sepenuh hati. <br>© 2026 <span>Azis Febriyansah Saputra</span>.</p><br>
-    </footer>
+<section id="cara-pakai">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Cara pakai</span>
+      <h2>Enam langkah dari buka aplikasi sampai file Excel.</h2>
+    </div>
+    <ol class="steps">
+      <li class="glass"><h3>Buka aplikasi</h3><p>Semua angka mulai dari 0. Layar tetap menyala selama Anda menghitung.</p></li>
+      <li class="glass"><h3>Amati persimpangan</h3><p>Saat kendaraan lewat, sentuh kotak sesuai jenis dan arahnya.</p></li>
+      <li class="glass"><h3>Salah tap? Undo</h3><p>Tekan Undo untuk membatalkan hitungan terakhir, satu per satu.</p></li>
+      <li class="glass"><h3>Simpan Excel</h3><p>Tekan Simpan Excel setelah survei selesai. File masuk ke folder Download.</p></li>
+      <li class="glass"><h3>Buka dan olah</h3><p>Buka file Traffic_...xlsx di Excel atau Google Sheets, lalu olah datanya.</p></li>
+      <li class="glass"><h3>Survei berikutnya</h3><p>Tekan Reset, angka kembali ke 0. Ada konfirmasi supaya tidak tereset tidak sengaja.</p></li>
+    </ol>
+  </div>
+</section>
 
+<section id="excel">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Hasil Excel</span>
+      <h2>Satu baris judul, satu baris data, 15 kolom.</h2>
+    </div>
+    <div class="excel glass">
+      <div class="excel-top">Nama file <code>Traffic_20261211_143000.xlsx</code> disimpan di folder <b>Download</b></div>
+      <div class="scroll-x" tabindex="0" role="region" aria-label="Contoh hasil Excel, bisa digeser ke samping">
+        <table id="xlsxTable"></table>
+      </div>
+      <p class="note">Contoh data untuk ilustrasi.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kegunaan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Kegunaan</span>
+      <h2>Untuk siapa aplikasi ini?</h2>
+    </div>
+    <div class="grid g3" id="uses"></div>
+  </div>
+</section>
+
+<section id="detail">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Detail</span>
+      <h2>Ringan, offline, dan data tetap di HP Anda.</h2>
+    </div>
+    <div class="grid g2">
+      <div class="spec glass">
+        <dl>
+          <div class="r"><dt>Versi</dt><dd data-apk-version>1.0</dd></div>
+          <div class="r"><dt>Android minimum</dt><dd>Android 8.0 (API 26)</dd></div>
+          <div class="r"><dt>Target</dt><dd>Android 14 (API 34)</dd></div>
+          <div class="r"><dt>Bahasa</dt><dd>Indonesia</dd></div>
+          <div class="r"><dt>Internet dan akun</dt><dd>Tidak diperlukan</dd></div>
+          <div class="r"><dt>Format keluaran</dt><dd>Excel .xlsx</dd></div>
+          <div class="r"><dt>Orientasi</dt><dd>Portrait</dd></div>
+          <div class="r" data-size-row hidden><dt>Ukuran APK</dt><dd data-apk-size></dd></div>
+        </dl>
+      </div>
+      <div class="card glass">
+        <span class="ico" style="--ic:#16a34a"><svg data-ui="shield"></svg></span>
+        <h3>Privasi dan keamanan</h3>
+        <ul class="checks">
+          <li><svg data-ui="check"></svg>Aplikasi tidak meminta akses internet dan tidak mengirim data ke mana pun.</li>
+          <li><svg data-ui="check"></svg>Hitungan hanya ada di HP Anda, file Excel hanya di folder Download.</li>
+          <li><svg data-ui="check"></svg>Tidak ada iklan dan tidak ada pelacak.</li>
+          <li><svg data-ui="check"></svg>Tampilan sudah diuji agar panah dan ikon benar di HP Infinix, itel, dan Tecno.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Cara install</span>
+      <h2>Pasang APK dalam lima langkah.</h2>
+      <p>Aplikasi ini dipasang dari luar Play Store, jadi Android akan meminta izin tambahan sekali.</p>
+    </div>
+    <ol class="steps">
+      <li class="glass"><h3>Download APK</h3><p>Tekan tombol Download APK di bawah.</p></li>
+      <li class="glass"><h3>Buka file</h3><p>Buka TrafficCounter.apk dari notifikasi atau folder Download.</p></li>
+      <li class="glass"><h3>Izinkan sumber ini</h3><p>Jika diminta, aktifkan Izinkan dari sumber ini untuk browser atau pengelola file yang dipakai.</p></li>
+      <li class="glass"><h3>Install lalu Buka</h3><p>Tekan Install, tunggu selesai, lalu tekan Buka.</p></li>
+      <li class="glass"><h3>Peringatan Play Protect</h3><p>Jika muncul, pilih Tetap instal. Aplikasi ini belum terdaftar di Play Store.</p></li>
+    </ol>
+    <div style="margin-top:1.6rem">
+      <a class="btn btn-cta btn-lg" data-apk href="downloads/TrafficCounter.apk" download>
+        <svg data-ui="download"></svg>
+        <span class="stack"><b>Download APK</b><small data-apk-meta>Versi 1.0 &middot; Android 8.0+</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Pertanyaan yang sering diajukan.</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section id="unduh">
+  <div class="wrap">
+    <div class="cta glass">
+      <h2>Mulai survei tanpa kertas hari ini.</h2>
+      <p>Gratis, ringan, dan bekerja tanpa sinyal. Unduh, pasang, lalu hitung.</p>
+      <a class="btn btn-cta btn-lg" data-apk href="downloads/TrafficCounter.apk" download>
+        <svg data-ui="download"></svg>
+        <span class="stack"><b>Download APK</b><small data-apk-meta>Versi 1.0 &middot; Android 8.0+</small></span>
+      </a>
+      <small>Aplikasi di luar Play Store, lihat panduan instalasi di atas.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>Traffic Counter &middot; dibuat oleh Azis Febriyansah Saputra</span>
+      <span id="year"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
