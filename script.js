@@ -1,6 +1,6 @@
 /* ====== PENGATURAN: ubah di sini saja ====== */
 const APK = {
-  url: "downloads/TrafficCounter.apk",  /* lokasi file APK di website */
+  url: "TrafficCounter.apk",  /* lokasi file APK di website */
   version: "1.0",
   android: "8.0+",
   size: ""                               /* contoh: "9.4 MB", kosongkan jika belum tahu */
